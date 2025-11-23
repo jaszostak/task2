@@ -22,7 +22,9 @@ class Customer(db.Model):
         print("Getting: " + str(self),flush=True)
 
     def __repr__(self):
-        return f"Customer(ID: {self.id}, Name: {self.name}, City: {self.city}, Age: {self.age}, Pesel: {self.pesel}, Street: {self.street}, AppNo: {self.appNo})"
+        masked_pesel = "*" * len(self.pesel) if self.pesel else ""
+        masked_street = "*" * len(self.street) if self.street else ""
+        return f"Customer(ID: {self.id}, Name: {self.name}, City: {self.city}, Age: {self.age}, Pesel: {masked_pesel}, Street: {masked_street}, AppNo: {self.appNo})"
 
 
 with app.app_context():
